@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "question": "What happens if you don't set a timeout when making a request?",
+    "expected_answer": "By default, requests do not time out unless a timeout value is set explicitly. Without a timeout, your code may hang indefinitely for minutes or more.",
+    "expected_source_docs": ["10_advanced_timeouts.md"],
+    "is_answerable": true,
+    "notes": "Single-chunk. Core fact about timeout default behavior."
+  },
+  {
+    "id": 2,
+    "question": "What does raise_for_status() do, and for which status codes does it raise an exception?",
+    "expected_answer": "raise_for_status() raises an HTTPError exception for 4XX client errors and 5XX server errors. For successful responses (e.g. 200), it returns None and does nothing.",
+    "expected_source_docs": ["03_quickstart_response_status_headers.md"],
+    "is_answerable": true,
+    "notes": "Single-chunk. Tests knowledge of error handling pattern."
+  },
+  {
+    "id": 3,
+    "question": "How do you pass query string parameters in a GET request using requests?",
+    "expected_answer": "Use the params keyword argument with a dictionary. For example: requests.get(url, params={'key1': 'value1', 'key2': 'value2'}). Requests will encode the dict into the URL query string automatically. Keys with None values are omitted.",
+    "expected_source_docs": ["01_quickstart_making_requests.md"],
+    "is_answerable": true,
+    "notes": "Single-chunk. Tests params vs data distinction."
+  },
+  {
+    "id": 4,
+    "question": "What is the difference between using data=json.dumps(payload) and json=payload in a POST request?",
+    "expected_answer": "Both send JSON body content, but json=payload automatically sets the Content-Type header to application/json. Using data=json.dumps(payload) sends the JSON string but does NOT set Content-Type automatically — you would need to set it manually via the headers parameter.",
+    "expected_source_docs": ["02_quickstart_post_data.md"],
+    "is_answerable": true,
+    "notes": "Single-chunk. Key practical distinction, commonly tested in interviews."
+  },
+  {
+    "id": 5,
+    "question": "How do you disable SSL certificate verification in requests, and what is the security risk?",
+    "expected_answer": "Set verify=False in the request: requests.get(url, verify=False). The risk is that requests will accept any TLS certificate, including expired ones and hostname mismatches, making the application vulnerable to man-in-the-middle (MitM) attacks.",
+    "expected_source_docs": ["07_advanced_ssl.md"],
+    "is_answerable": true,
+    "notes": "Single-chunk. Security-critical fact."
+  },
+  {
+    "id": 6,
+    "question": "How do you send cookies to a server with requests?",
+    "expected_answer": "Pass a dictionary to the cookies parameter: requests.get(url, cookies={'name': 'value'}). You can also pass a RequestsCookieJar for more control over domain and path scoping.",
+    "expected_source_docs": ["04_quickstart_cookies.md"],
+    "is_answerable": true,
+    "notes": "Single-chunk."
+  },
+  {
+    "id": 7,
+    "question": "What is a RequestsCookieJar and how does it differ from a plain dict?",
+    "expected_answer": "A RequestsCookieJar acts like a dict but supports a more complete cookie interface including domain and path scoping. This means cookies can be restricted to specific domains or URL paths, whereas a plain dict applies cookies to all requests without any scoping.",
+    "expected_source_docs": ["04_quickstart_cookies.md"],
+    "is_answerable": true,
+    "notes": "Single-chunk. Tests deeper cookie knowledge."
+  },
+  {
+    "id": 8,
+    "question": "How do you use HTTP Basic Authentication in requests?",
+    "expected_answer": "Either use HTTPBasicAuth: requests.get(url, auth=HTTPBasicAuth('user', 'pass')), or pass credentials as a tuple shorthand: requests.get(url, auth=('user', 'pass')). Both are equivalent.",
+    "expected_source_docs": ["11_authentication.md"],
+    "is_answerable": true,
+    "notes": "Single-chunk."
+  },
+  {
+    "id": 9,
+    "question": "What is the default redirect behavior in requests, and how do you disable it?",
+    "expected_answer": "By default, requests follows redirects for all HTTP verbs except HEAD. To disable redirect following, pass allow_redirects=False. You can check which redirects occurred via r.history, which contains a list of Response objects for each redirect.",
+    "expected_source_docs": ["05_quickstart_redirects_timeouts.md"],
+    "is_answerable": true,
+    "notes": "Single-chunk. Tests allow_redirects and history."
+  },
+  {
+    "id": 10,
+    "question": "How do Session objects improve performance when making multiple requests to the same host?",
+    "expected_answer": "Sessions use urllib3 connection pooling, which means the underlying TCP connection is reused across requests to the same host instead of establishing a new connection each time. This avoids repeated TCP handshakes and provides significant performance improvements.",
+    "expected_source_docs": ["06_advanced_sessions.md"],
+    "is_answerable": true,
+    "notes": "Single-chunk. Key Session concept."
+  },
+  {
+    "id": 11,
+    "question": "How do you implement custom authentication in requests?",
+    "expected_answer": "Subclass AuthBase and implement the __call__ method, which receives the request object, modifies it (e.g. adds headers or tokens), and returns it. Pass an instance of your class to the auth parameter of any request.",
+    "expected_source_docs": ["11_authentication.md"],
+    "is_answerable": true,
+    "notes": "Single-chunk. Tests AuthBase pattern."
+  },
+  {
+    "id": 12,
+    "question": "What is the difference between the socks5 and socks5h schemes when configuring a SOCKS proxy?",
+    "expected_answer": "Using socks5 causes DNS resolution to happen on the client machine. Using socks5h causes DNS resolution to happen on the proxy server instead.",
+    "expected_source_docs": ["09_advanced_proxies.md"],
+    "is_answerable": true,
+    "notes": "Single-chunk. Precise factual distinction."
+  },
+  {
+    "id": 13,
+    "question": "How do you stream a large response and iterate over it line by line?",
+    "expected_answer": "Set stream=True on the request, then use Response.iter_lines() to iterate line by line. Be aware that iter_lines is not reentrant safe — calling it multiple times can cause data loss. Use iter_content() with a chunk_size for binary streaming.",
+    "expected_source_docs": ["08_advanced_streaming.md"],
+    "is_answerable": true,
+    "notes": "Single-chunk. Tests streaming pattern."
+  },
+  {
+    "id": 14,
+    "question": "How do you specify separate connect and read timeout values in requests?",
+    "expected_answer": "Pass a tuple as the timeout parameter: requests.get(url, timeout=(connect_seconds, read_seconds)). For example, timeout=(3.05, 27) sets a 3.05 second connect timeout and a 27 second read timeout. A single value applies to both.",
+    "expected_source_docs": ["10_advanced_timeouts.md"],
+    "is_answerable": true,
+    "notes": "Single-chunk. Tests tuple timeout syntax."
+  },
+  {
+    "id": 15,
+    "question": "What CA certificate package does requests use, and why was this changed?",
+    "expected_answer": "Requests uses certificates from the certifi package. Before version 2.16, Requests bundled its own CA certificates from the Mozilla trust store, which were only updated once per Requests release. Using certifi allows users to update trusted certificates independently of the Requests version.",
+    "expected_source_docs": ["07_advanced_ssl.md"],
+    "is_answerable": true,
+    "notes": "Single-chunk. Specific factual detail."
+  },
+  {
+    "id": 16,
+    "question": "What exceptions can requests raise for network failures, HTTP errors, and timeouts, and what is their common base class?",
+    "expected_answer": "ConnectionError is raised for network problems like DNS failures or refused connections. HTTPError is raised by raise_for_status() for 4XX/5XX responses. Timeout is raised when a request times out. TooManyRedirects is raised when redirects exceed the limit. All inherit from requests.exceptions.RequestException.",
+    "expected_source_docs": ["03_quickstart_response_status_headers.md", "05_quickstart_redirects_timeouts.md"],
+    "is_answerable": true,
+    "notes": "Two-chunk: exception types in 03, TooManyRedirects and base class also in 05."
+  },
+  {
+    "id": 17,
+    "question": "How do Sessions persist cookies, and do cookies passed as method-level parameters also persist?",
+    "expected_answer": "Sessions automatically persist cookies across all requests made from the Session instance. However, cookies passed as method-level parameters (e.g. s.get(url, cookies={...})) are NOT persisted — they only apply to that single request.",
+    "expected_source_docs": ["06_advanced_sessions.md", "04_quickstart_cookies.md"],
+    "is_answerable": true,
+    "notes": "Two-chunk: session cookie persistence in 06, cookie param behavior confirmed in 04."
+  },
+  {
+    "id": 18,
+    "question": "How do event hooks work in requests?",
+    "expected_answer": "This information is not in my knowledge base.",
+    "expected_source_docs": [],
+    "is_answerable": false,
+    "notes": "TRAP: Event hooks were deliberately excluded from the corpus."
+  },
+  {
+    "id": 19,
+    "question": "How do you use PreparedRequests to manually construct and send a request?",
+    "expected_answer": "This information is not in my knowledge base.",
+    "expected_source_docs": [],
+    "is_answerable": false,
+    "notes": "TRAP: PreparedRequests section not included in corpus."
+  },
+  {
+    "id": 20,
+    "question": "How do you configure automatic retries with exponential backoff in requests?",
+    "expected_answer": "This information is not in my knowledge base.",
+    "expected_source_docs": [],
+    "is_answerable": false,
+    "notes": "TRAP: Transport Adapters / Retry section not included in corpus."
+  }
+]
